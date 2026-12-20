@@ -1,0 +1,108 @@
+openapi: 3.1.0
+info:
+  title: VoiceOfCustomer API — Skeleton Contract
+  version: 0.1.0
+  description: |
+    Baseline health and error contracts introduced in feature 001-skeleton.
+    Exposed with interactive Swagger UI at /docs.
+paths:
+  /health:
+    get:
+      summary: Service health and database readiness check
+      operationId: get_health
+      tags:
+        - health
+      parameters:
+        - name: X-Request-ID
+          in: header
+          required: false
+          description: Optional caller-supplied correlation identifier echoed back on the response.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Service is running and PostgreSQL is reachable.
+          headers:
+            X-Request-ID:
+              description: Correlation identifier for structured logs.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+              example:
+                status: ok
+                database: ok
+                timestamp: "2026-12-20T11:00:00Z"
+        "503":
+          description: Service is running but PostgreSQL is unreachable.
+          headers:
+            X-Request-ID:
+              description: Correlation identifier for structured logs.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+              example:
+                status: degraded
+                database: unavailable
+                timestamp: "2026-12-20T11:00:00Z"
+        "500":
+          description: Unexpected server error.
+          headers:
+            X-Request-ID:
+              description: Correlation identifier for structured logs.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required:
+        - status
+        - database
+        - timestamp
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+            - degraded
+        database:
+          type: string
+          enum:
+            - ok
+            - unavailable
+        timestamp:
+          type: string
+          format: date-time
+    ErrorDetail:
+      type: object
+      required:
+        - code
+        - message
+        - request_id
+      properties:
+        code:
+          type: string
+          example: INTERNAL_ERROR
+        message:
+          type: string
+          example: An unexpected error occurred.
+        request_id:
+          type: string
+          example: 550e8400-e29b-41d4-a716-446655440000
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          $ref: "#/components/schemas/ErrorDetail"

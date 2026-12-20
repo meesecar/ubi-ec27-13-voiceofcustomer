@@ -20,7 +20,7 @@ description: "Streamlined TDD task list for 001-skeleton (14 cohesive tasks)"
 ## Phase 1: Setup & Lockfile (Shared Infrastructure)
 
 - [X] T001 Initialize `backend/pyproject.toml` (Python 3.12, deps strictly from `docs/context/voiceofcustomer-folders-and-deps.md` §3, `httpx` in `dev`, `[tool.coverage.*]` with `fail_under = 60`), `backend/app/__init__.py`, and generate `backend/uv.lock` via `uv lock` `[SKEL-03, AC-07]`
-- [ ] T002 [P] Initialize `frontend/package.json`, `frontend/vite.config.ts`, `frontend/tsconfig.json`, `frontend/index.html`, and `frontend/eslint.config.js` using only dependencies from `docs/context/voiceofcustomer-folders-and-deps.md` §5 (ask developer before `npm install`), plus `backend/.dockerignore` and `frontend/.dockerignore` `[SKEL-03, SKEL-07, SKEL-09, AC-07, AC-08, AC-14]`
+- [X] T002 [P] Initialize `frontend/package.json`, `frontend/vite.config.ts`, `frontend/tsconfig.json`, `frontend/index.html`, and `frontend/eslint.config.js` using only dependencies from `docs/context/voiceofcustomer-folders-and-deps.md` §5 (ask developer before `npm install`), plus `backend/.dockerignore` and `frontend/.dockerignore` `[SKEL-03, SKEL-07, SKEL-09, AC-07, AC-08, AC-14]`
 
 ---
 

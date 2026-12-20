@@ -1,0 +1,42 @@
+[project]
+name = "voiceofcustomer-backend"
+version = "0.1.0"
+description = "VoiceOfCustomer FastAPI backend (UBI-EC27-13)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2",
+    "psycopg[binary]",
+    "pydantic>=2",
+    "pydantic-settings",
+    "structlog",
+    "httpx",
+]
+# Deferred locked packages from voiceofcustomer-folders-and-deps.md §3
+# (add when their feature begins, with developer approval):
+#   002-schema: alembic, pgvector
+#   005-auth:   python-jose[cryptography], passlib[bcrypt], python-multipart
+#   008-rag / 009-agent: langchain, langchain-core, langchain-ollama, langgraph
+#   (TODO(EMBEDDING_BACKEND): resolve nomic-embed-text vs sentence-transformers)
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "pytest-asyncio",
+    "ruff",
+    "mypy",
+    "faker",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

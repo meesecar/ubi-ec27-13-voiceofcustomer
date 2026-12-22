@@ -6,11 +6,11 @@ Use this guide after implementing `001-skeleton` to verify `AC-07`, `AC-08`, `AC
 
 ## Prerequisites
 
-- `git` (installed)
-- `docker` and `docker compose` plugin *(must be installed on this host before running Compose checks)*
-- `uv` with Python 3.12 *(must be installed on this host for local backend runs)*
+- `git` and `gh` (installed)
+- `uv` with Python 3.12 (installed)
+- `docker` and `docker compose` plugin *(must be installed via `sudo apt` on Linux Mint 22.2 before running Compose checks)*
 - `node` 22+ and `npm` (installed)
-- Local port availability: `5432`, `8000`, `5173`, `11434`
+- Local port availability: `8000`, `5173` *(Postgres stays internal to the Compose network on `5432`; `11434` only needed if using Ollama)*
 
 ## Scenario 1: Clean-Clone Single-Command Startup (`AC-07`, `SC-001`, `SC-005`)
 
@@ -64,7 +64,7 @@ Use this guide after implementing `001-skeleton` to verify `AC-07`, `AC-08`, `AC
 
 1. Backend:
    ```bash
-   cd backend && uv run ruff check . && uv run pytest --cov=app --cov-fail-under=60
+   cd backend && uv run ruff check . && uv run pytest --cov
    ```
 2. Frontend:
    ```bash

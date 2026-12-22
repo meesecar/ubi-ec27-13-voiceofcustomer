@@ -11,24 +11,23 @@ dependencies = [
     "pydantic>=2",
     "pydantic-settings",
     "structlog",
-    "httpx",
 ]
-# Deferred locked packages from voiceofcustomer-folders-and-deps.md §3
+# Deferred locked packages from docs/context/voiceofcustomer-folders-and-deps.md §3
 # (add when their feature begins, with developer approval):
 #   002-schema: alembic, pgvector
 #   005-auth:   python-jose[cryptography], passlib[bcrypt], python-multipart
-#   008-rag / 009-agent: langchain, langchain-core, langchain-ollama, langgraph
-#   (TODO(EMBEDDING_BACKEND): resolve nomic-embed-text vs sentence-transformers)
+#   008-rag / 009-agent: httpx, langchain, langchain-core, langchain-ollama, langgraph
+#   Embedding choice locked in docs/adr/001-embedding-backend.md (Ollama nomic-embed-text)
 
 [dependency-groups]
 dev = [
+    "httpx",
     "pytest",
     "pytest-cov",
-    "pytest-asyncio",
     "ruff",
-    "mypy",
-    "faker",
 ]
+# Deferred dev tools from docs/context/voiceofcustomer-folders-and-deps.md §3:
+#   pytest-asyncio, mypy, faker (add when a feature uses them)
 
 [tool.ruff]
 target-version = "py312"
@@ -40,3 +39,11 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+fail_under = 60
+show_missing = true

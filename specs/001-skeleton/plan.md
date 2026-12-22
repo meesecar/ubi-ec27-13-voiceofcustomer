@@ -2,23 +2,23 @@
 
 **Branch**: `001-skeleton` | **Date**: 2026-12-20 | **Spec**: [spec.md](./spec.md)
 
-**Note**: Generated via `/speckit-plan` using the fixed stack in [AGENTS.md](../../AGENTS.md) §3, exact folder tree and dependency lists in [voiceofcustomer-folders-and-deps.md](../../voiceofcustomer-folders-and-deps.md), and architecture in [voiceofcustomer-hld-and-timeline.md](../../voiceofcustomer-hld-and-timeline.md). *(Note: those two docs live at the repo root, not under `docs/context/`.)*
+**Note**: Generated via `/speckit-plan` using the fixed stack in [AGENTS.md](../../AGENTS.md) §3, exact folder tree and dependency lists in [docs/context/voiceofcustomer-folders-and-deps.md](../../docs/context/voiceofcustomer-folders-and-deps.md), and architecture in [docs/context/voiceofcustomer-hld-and-timeline.md](../../docs/context/voiceofcustomer-hld-and-timeline.md). Zero dependencies outside those lists are introduced.
 
 ## Summary
 
-Establish the runnable, tested, CI-verified foundation for VoiceOfCustomer (`UBI-EC27-13`): a Docker Compose stack (`postgres` with `pgvector:pg16`, `backend`, `frontend`, one-shot `pipeline` profile, `ollama`), a FastAPI service with `pydantic-settings`, `structlog` JSON logging + `X-Request-ID` middleware, uniform error handling, and a DB-probing `GET /health` endpoint, a minimal React + Vite + TypeScript shell reading `VITE_API_BASE_URL`, a `Makefile`, an end-to-end smoke script, and a GitHub Actions workflow (`ruff`, `pytest --cov`, `eslint`, Docker builds). Zero new dependencies outside `voiceofcustomer-folders-and-deps.md` §§3–5 are introduced.
+Establish the runnable, tested, CI-verified foundation for VoiceOfCustomer (`UBI-EC27-13`): a Docker Compose stack (`postgres` with `pgvector:pg16` on the internal network, `backend` with Linux `host.docker.internal` mapping, `frontend`, one-shot `pipeline` profile, optional `ollama` under `profiles: [llm]`), a FastAPI service with `pydantic-settings`, `structlog` JSON logging + `X-Request-ID` middleware, uniform error handling, and a DB-probing `GET /health` endpoint, a minimal React + Vite + TypeScript shell reading `VITE_API_BASE_URL`, a `Makefile`, an end-to-end smoke script, and a GitHub Actions workflow (`ruff`, `pytest --cov`, `eslint`, Docker builds). Zero new dependencies outside `docs/context/voiceofcustomer-folders-and-deps.md` §§3–5 are introduced.
 
 ## Technical Context
 
 **Language/Version**: Python 3.12 (backend & pipelines), TypeScript / Node 22 (frontend)
 
-**Primary Dependencies** *(strictly from `voiceofcustomer-folders-and-deps.md` §§3–5 — zero additions)*:
-- **Backend** (`backend/pyproject.toml`): `fastapi`, `uvicorn[standard]`, `sqlalchemy>=2`, `psycopg[binary]`, `pydantic>=2`, `pydantic-settings`, `structlog`, `httpx` *(plus remaining §3 locked packages deferred or declared only as needed by approval: `alembic`, `pgvector`, `python-jose[cryptography]`, `passlib[bcrypt]`, `python-multipart`, `langchain`, `langchain-core`, `langchain-ollama`, `langgraph`)*
-- **Frontend** (`frontend/package.json`): React + Vite + TypeScript template (`react`, `react-dom`), `react-router-dom`, `axios`, `recharts` *(note: only minimal shell used in `001-skeleton`)*
-- **Pipelines** (`pipelines/pyproject.toml`): deferred until `003-pipeline` (only minimal Dockerfile placeholder needed in `001-skeleton` so `docker build` passes)
+**Primary Dependencies** *(strictly from `docs/context/voiceofcustomer-folders-and-deps.md` §§3–5 — zero additions)*:
+- **Backend** (`backend/pyproject.toml`): `fastapi`, `uvicorn[standard]`, `sqlalchemy>=2`, `psycopg[binary]`, `pydantic>=2`, `pydantic-settings`, `structlog` *(deferred from §3 until needed: `alembic`, `pgvector`, `python-jose[cryptography]`, `passlib[bcrypt]`, `python-multipart`, `httpx`, `langchain`, `langchain-core`, `langchain-ollama`, `langgraph`; embedding choice closed in `docs/adr/001-embedding-backend.md`)*
+- **Frontend** (`frontend/package.json`): React + Vite + TypeScript template (`react`, `react-dom`), `react-router-dom`, `axios`, `recharts` *(only minimal shell used in `001-skeleton`)*
+- **Pipelines** (`pipelines/pyproject.toml`): deferred until `003-pipeline` (minimal Dockerfile placeholder in `001-skeleton`)
 
-**Dev Dependencies** *(strictly from `voiceofcustomer-folders-and-deps.md` §§3–5)*:
-- Backend: `pytest`, `pytest-cov`, `pytest-asyncio`, `ruff`, `mypy`, `faker`
+**Dev Dependencies** *(strictly from `docs/context/voiceofcustomer-folders-and-deps.md` §§3–5)*:
+- Backend: `httpx` (for FastAPI `TestClient`), `pytest`, `pytest-cov`, `ruff` *(deferred until needed: `pytest-asyncio`, `mypy`, `faker`)*
 - Frontend: `eslint`, `@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`, `prettier`
 
 **Storage**: PostgreSQL 16 + `pgvector` (`pgvector/pgvector:pg16` Docker image, named volume `pgdata`). `infra/postgres/init.sql` runs `CREATE EXTENSION IF NOT EXISTS vector;` only; domain tables belong to `002-schema`.
@@ -116,7 +116,8 @@ backend/
 ├── scripts/                            # (reserved for 002-schema)
 └── tests/
     ├── conftest.py                     # (001) TestClient + mocked/override DB probe fixtures
-    └── test_health.py                  # (001) 200 ok, 503 degraded, 500 error schema, X-Request-ID
+    ├── test_config_and_db.py           # (001) EnvironmentSettings validation + offline check_db()
+    └── test_health.py                  # (001) 200 ok, 503 degraded, 500 error schema, X-Request-ID, JSON logs, /docs
 
 frontend/
 ├── Dockerfile                          # (001) node:22-alpine -> nginx:alpine
@@ -157,7 +158,7 @@ tests/
     └── test_smoke.sh                   # (001) compose health + frontend HTTP 200 smoke test
 ```
 
-**Structure Decision**: Adopted the exact multi-service directory tree from `voiceofcustomer-folders-and-deps.md` §1 and `voiceofcustomer-hld-and-timeline.md` §4 (with root-level `docker-compose.yml` per `voiceofcustomer-folders-and-deps.md` §1 rather than `infra/docker-compose.yml`, matching `docker compose up` from repo root per `AC-07`).
+**Structure Decision**: Adopted the exact multi-service directory tree from `docs/context/voiceofcustomer-folders-and-deps.md` §1 and `docs/context/voiceofcustomer-hld-and-timeline.md` §4 (with root-level `docker-compose.yml` per `voiceofcustomer-folders-and-deps.md` §1, matching `docker compose up` from repo root per `AC-07`).
 
 ## Complexity Tracking
 

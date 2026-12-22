@@ -4,4 +4,5 @@ Two sentences per concept introduced while building this project: what it is, an
 
 | Date | Concept | What it is & where we used it |
 |------|---------|-------------------------------|
-| 2026-12-20 | `pyproject.toml` | Standard Python project manifest that declares the Python version, runtime/dev dependencies, and tool configs (`ruff`, `pytest`) in one place. We used it in `backend/pyproject.toml` to lock our backend stack for `001-skeleton`. |
+| 2026-12-20 | `pyproject.toml` | Standard Python project manifest that declares the Python version, runtime/dev dependencies, and tool configs (`ruff`, `pytest`, `coverage`) in one place. We used it in `backend/pyproject.toml` to declare our backend stack (locked by `backend/uv.lock` once `uv lock` runs). |
+| 2026-12-20 | `.dockerignore` | Tells Docker which local files (`.env`, `node_modules/`, `.venv/`, `.git/`) to skip when sending the build context into an image. We added `backend/.dockerignore` and `frontend/.dockerignore` to keep images small and prevent secrets from ever entering a container image. |

@@ -26,7 +26,7 @@ description: "Streamlined TDD task list for 001-skeleton (14 cohesive tasks)"
 
 ## Phase 2: Foundational — Config & DB Probe
 
-- [ ] T003 Write failing offline unit tests for missing/invalid env vars, secret-safe repr, and `check_db()` (`SELECT 1` ok vs connection error) in `backend/tests/test_config_and_db.py` `[SKEL-04, SKEL-08, SKEL-10, AC-14]`
+- [X] T003 Write failing offline unit tests for missing/invalid env vars, secret-safe repr, and `check_db()` (`SELECT 1` ok vs connection error) in `backend/tests/test_config_and_db.py` `[SKEL-04, SKEL-08, SKEL-10, AC-14]`
 - [ ] T004 Implement `backend/app/config.py` (`pydantic-settings` per `data-model.md` fields `EnvironmentSettings.POSTGRES_USER`, `EnvironmentSettings.POSTGRES_PASSWORD`, `EnvironmentSettings.POSTGRES_DB`, `EnvironmentSettings.DATABASE_URL`, `EnvironmentSettings.JWT_SECRET`, `EnvironmentSettings.JWT_EXPIRE_MINUTES`, `EnvironmentSettings.OLLAMA_BASE_URL`, `EnvironmentSettings.LLM_MODEL`, `EnvironmentSettings.EMBED_MODEL`, `EnvironmentSettings.LLM_PROVIDER`, `EnvironmentSettings.VITE_API_BASE_URL`, `EnvironmentSettings.CFPB_PRODUCTS`) and `backend/app/db.py` (SQLAlchemy 2 engine, session factory, `check_db()`) (depends on T003) `[SKEL-04, SKEL-08, AC-14]`
 
 **Checkpoint**: Config validation and DB probe tested offline and passing.

@@ -1,0 +1,20 @@
+"""FastAPI application entrypoint wiring middleware, errors, and routers (T007)."""
+
+from fastapi import FastAPI
+
+from app.core.errors import register_exception_handlers
+from app.logging import RequestContextMiddleware, configure_logging
+from app.routers.health import router as health_router
+
+
+def create_app() -> FastAPI:
+    """Build and configure the FastAPI application."""
+    configure_logging()
+    app = FastAPI(title="VoiceOfCustomer API", version="0.1.0")
+    app.add_middleware(RequestContextMiddleware)
+    register_exception_handlers(app)
+    app.include_router(health_router)
+    return app
+
+
+app = create_app()

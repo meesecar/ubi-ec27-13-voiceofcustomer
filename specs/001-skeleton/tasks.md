@@ -53,7 +53,7 @@ description: "Streamlined TDD task list for 001-skeleton (14 cohesive tasks)"
 - [X] T009 [P] [US1] Create baseline React shell in `frontend/src/main.tsx`, `frontend/src/App.tsx`, and `frontend/src/styles/index.css` reading `import.meta.env.VITE_API_BASE_URL` (zero hard-coded backend URL) `[SKEL-03, SKEL-08, AC-07]`
 - [X] T010 [P] [US1] Create `infra/postgres/init.sql` (`CREATE EXTENSION IF NOT EXISTS vector;`), `backend/Dockerfile`, `frontend/Dockerfile`, and `pipelines/Dockerfile` `[SKEL-01, SKEL-03, AC-07]`
 - [X] T011 [US1] Create `docker-compose.yml` (`postgres` internal `5432` only, `backend` with `extra_hosts: ["host.docker.internal:host-gateway"]`, `frontend`, `pipeline` on `profiles: [pipeline]`, `ollama` on `profiles: [llm]`) and `Makefile` (`up`, `down`, `test`, `lint`, `pipeline`, `seed`) per `contracts/compose-and-ci.md` (depends on T010) `[SKEL-01, SKEL-02, AC-07]`
-- [ ] T012 [US1] Write and execute `tests/e2e/test_smoke.sh` against `docker compose up --build -d` (verifying `/health` `200`, `postgres` outage `503` recovery, frontend `200`, and restart preserving `pgdata`) *(requires Docker Engine installed on host)* (depends on T008, T009, T011) `[SKEL-01, SKEL-02, SKEL-04, AC-07]`
+- [X] T012 [US1] Write and execute `tests/e2e/test_smoke.sh` against `docker compose up --build -d` (verifying `/health` `200`, `postgres` outage `503` recovery, frontend `200`, and restart preserving `pgdata`) *(requires Docker Engine installed on host)* (depends on T008, T009, T011) `[SKEL-01, SKEL-02, SKEL-04, AC-07]`
 
 **Checkpoint**: MVP foundation starts cleanly via `docker compose up` and passes smoke test.
 

@@ -61,7 +61,7 @@ description: "Streamlined TDD task list for 001-skeleton (14 cohesive tasks)"
 
 ## Phase 5: User Stories 3 & 4 — CI Workflow & Secret Hygiene (P2)
 
-- [ ] T013 [US3] Create `.github/workflows/ci.yml` (`backend`: `uv sync --locked` + `ruff check` + `pytest --cov`; `frontend`: `npm ci` + `npm run lint` + `npm run build`; `docker-build`: `docker compose config --quiet` + image builds) and verify CI turns green on the `001-skeleton` PR `[SKEL-07, AC-08]`
+- [X] T013 [US3] Create `.github/workflows/ci.yml` (`backend`: `uv sync --locked` + `ruff check` + `pytest --cov`; `frontend`: `npm ci` + `npm run lint` + `npm run build`; `docker-build`: `docker compose config --quiet` + image builds) and verify CI turns green on the `001-skeleton` PR `[SKEL-07, AC-08]`
 - [ ] T014 [US4] Run `quickstart.md` final checks (`.env`, `frontend/.env`, and PDF gitignored; `.env.example` placeholder-only; secret scan of `git log -p`; update `docs/learning-log.md` with concepts introduced) and verify `AC-07`, `AC-08`, `AC-14` before merging PR `[SKEL-08, SKEL-09, AC-07, AC-08, AC-14]`
 
 ---

@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: voc
+          POSTGRES_PASSWORD: ci_dummy_password
+          POSTGRES_DB: voc
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U voc -d voc"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      POSTGRES_USER: voc
+      POSTGRES_PASSWORD: ci_dummy_password
+      POSTGRES_DB: voc
+      DATABASE_URL: postgresql+psycopg://voc:ci_dummy_password@127.0.0.1:5432/voc
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install locked backend dependencies
+        run: uv sync --locked
+
+      - name: Run ruff lint
+        run: uv run ruff check .
+
+      - name: Run pytest with coverage gate (>= 60%)
+        run: uv run pytest --cov
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    env:
+      VITE_API_BASE_URL: http://localhost:8000
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install locked frontend dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Type-check and build frontend
+        run: npm run build
+
+  docker-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        run: docker compose config --quiet
+
+      - name: Build backend image
+        run: docker build -t voc-backend:ci backend
+
+      - name: Build frontend image
+        run: docker build --build-arg VITE_API_BASE_URL=http://localhost:8000 -t voc-frontend:ci frontend
+
+      - name: Build pipeline image
+        run: docker build -t voc-pipeline:ci pipelines

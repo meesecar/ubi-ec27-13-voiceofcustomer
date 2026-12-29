@@ -1,33 +1,3 @@
-<!--
-SYNC IMPACT REPORT
-==================
-Version change: (template/unratified) → 1.0.0
-Bump rationale: Initial ratification of the VoiceOfCustomer (UBI-EC27-13)
-  constitution from AGENTS.md sections 3, 5, 6, and 8. MAJOR baseline (1.0.0)
-  because it establishes binding governance where none previously existed.
-
-Modified principles:
-  - [PRINCIPLE_1_NAME] → I. Teaching Mode & Co-Building (NON-NEGOTIABLE)
-  - [PRINCIPLE_2_NAME] → II. Test-First Development (NON-NEGOTIABLE)
-  - [PRINCIPLE_3_NAME] → III. Fixed, Free, Local-First Stack
-  - [PRINCIPLE_4_NAME] → IV. Hard Architectural & AI Safety Contracts
-  - [PRINCIPLE_5_NAME] → V. Security, Data Hygiene & Change Control
-
-Added sections:
-  - Fixed Technology Stack & Hard Contracts
-  - Development Workflow & Quality Gates
-
-Removed sections:
-  - None (all template sections populated)
-
-Follow-up TODOs / deferred items:
-  - TODO(EMBEDDING_BACKEND): AGENTS.md §3 locks Ollama `nomic-embed-text`,
-    whereas voiceofcustomer-folders-and-deps.md §3 also lists
-    `sentence-transformers`. This constitution enforces AGENTS.md §3 until
-    explicitly amended.
-  - Note: Remove this Sync Impact Report HTML comment before committing.
--->
-
 # VoiceOfCustomer Constitution
 
 ## Core Principles
@@ -155,7 +125,7 @@ reproducible, and keeps the developer in control of risky or costly actions.
 - **Pipeline**: `pandas` + `pyarrow`, local folders `data/bronze`,
   `data/silver`, `data/gold` (under `pipelines/data/`)
 - **AI**: Ollama (`llama3.2:3b`, `nomic-embed-text`), LangChain, LangGraph
-  *(see TODO(EMBEDDING_BACKEND) in the Sync Impact Report)*
+  *(locked in `docs/adr/001-embedding-backend.md`)*
 - **Tooling**: `uv`, `pytest` + `pytest-cov`, `ruff`, `eslint`, Docker Compose,
   GitHub Actions
 - **Repository folders**: `frontend/`, `backend/`, `pipelines/`, `ai/`,

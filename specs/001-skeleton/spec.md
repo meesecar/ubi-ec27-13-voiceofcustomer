@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-20
 
-**Status**: Draft
+**Status**: Approved *(after review on 2026-12-20; IDs renamed `FR-001..010` → `SKEL-01..10` to avoid colliding with `UBI-EC27-13` `FR-M01..M07`)*
 
 **Input**: User description: "Feature 001-skeleton from the feature table in AGENTS.md section 7. Use docs/context/assignment-claude-structure.md for requirements and acceptance criteria. Describe what and why only, no technology."
 
@@ -86,16 +86,16 @@ A developer or reviewer configures the project strictly through external environ
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST provide a single startup action that launches all foundational runtime components together—presentation shell, application service, and persistent storage—plus a dedicated repeatable entry point reserved for future data processing runs. *(Maps to `AC-07`)*
-- **FR-002**: The system MUST start cleanly from a fresh copy of the project using only the documented instructions and a local configuration file copied from the committed example template, completing within 30 minutes on an 8 GB memory personal computer (excluding optional large model downloads). *(Maps to `AC-07`)*
-- **FR-003**: The system MUST separate concerns into clear foundational boundaries: presentation layer, application layer, persistent storage, future data processing, future intelligent assistant components, infrastructure definitions, documentation, and end-to-end verification.
-- **FR-004**: The application service MUST expose a health status capability that reports both overall service availability and live connectivity to persistent storage.
-- **FR-005**: The application service MUST return a consistent, structured error response for unexpected failures and MUST NOT leak secrets, credentials, or raw internal trace details to callers.
-- **FR-006**: Every core runtime component MUST emit structured diagnostic output to standard output, and application request logs MUST carry a unique correlation identifier for tracing.
-- **FR-007**: The system MUST trigger automated verification on every pushed change and proposed merge, covering style/lint validation, automated tests, and clean component builds. *(Maps to `AC-08`)*
-- **FR-008**: All environment-specific settings MUST be supplied via external configuration rather than hard-coded values; a committed example template MUST document every setting with placeholder values only. *(Maps to `AC-14`)*
-- **FR-009**: Local configuration files containing real values, private credentials, and raw datasets MUST be excluded from version control so zero secrets enter the project history. *(Maps to `AC-14`)*
-- **FR-010**: Automated tests introduced in this foundation MUST run without requiring external internet services, paid keys, or local large-model runtimes.
+- **SKEL-01**: The system MUST provide a single startup action that launches all foundational runtime components together—presentation shell, application service, and persistent storage—plus a dedicated repeatable entry point reserved for future data processing runs. *(Maps to `AC-07`)*
+- **SKEL-02**: The system MUST start cleanly from a fresh copy of the project using only the documented instructions and a local configuration file copied from the committed example template, completing within 30 minutes on an 8 GB memory personal computer (excluding optional large model downloads). *(Maps to `AC-07`)*
+- **SKEL-03**: The system MUST separate concerns into clear foundational boundaries: presentation layer, application layer, persistent storage, future data processing, future intelligent assistant components, infrastructure definitions, documentation, and end-to-end verification.
+- **SKEL-04**: The application service MUST expose a health status capability that reports both overall service availability and live connectivity to persistent storage.
+- **SKEL-05**: The application service MUST return a consistent, structured error response for unexpected failures and MUST NOT leak secrets, credentials, or raw internal trace details to callers.
+- **SKEL-06**: Every core runtime component MUST emit structured diagnostic output to standard output, and application request logs MUST carry a unique correlation identifier for tracing.
+- **SKEL-07**: The system MUST trigger automated verification on every pushed change and proposed merge, covering style/lint validation, automated tests, and clean component builds. *(Maps to `AC-08`)*
+- **SKEL-08**: All environment-specific settings MUST be supplied via external configuration rather than hard-coded values; a committed example template MUST document every setting with placeholder values only. *(Maps to `AC-14`)*
+- **SKEL-09**: Local configuration files containing real values, private credentials, and raw datasets MUST be excluded from version control so zero secrets enter the project history. *(Maps to `AC-14`)*
+- **SKEL-10**: Automated tests introduced in this foundation MUST run without requiring external internet services, paid keys, or local large-model runtimes.
 
 ### Key Entities
 
@@ -117,7 +117,7 @@ A developer or reviewer configures the project strictly through external environ
 
 ## Assumptions
 
-- **Missing referenced file**: `docs/context/assignment-claude-structure.md` does not exist in the repository at specification time. Requirements and acceptance criteria were therefore derived from `AGENTS.md` §7 (feature row `001-skeleton`), `.specify/memory/constitution.md`, and the attached `UBI-EC27-13` challenge pack (`AC-07`, `AC-08`, `AC-14`).
+- **Missing referenced file**: `docs/context/assignment-claude-structure.md` does not exist in the repository at specification time. Requirements and acceptance criteria were therefore derived from `AGENTS.md` §7 (feature row `001-skeleton`), `.specify/memory/constitution.md`, and the `UBI-EC27-13` challenge pack (`AC-07`, `AC-08`, `AC-14`). Reference context docs are now stored under `docs/context/`.
 - **Scope boundary**: Domain functionality—including complaint ingestion, data schemas, theme tagging, trend dashboards, user login/roles, conversational retrieval, response drafting, and approval workflows—is intentionally out of scope for `001-skeleton` and will be specified in features `002-schema` through `012-docs`.
 - **Execution environment**: Local execution on a reviewer's laptop is the primary supported environment. Cloud deployment is out of scope for this foundation feature.
 - **Implementation neutrality**: All specific languages, frameworks, storage engines, container runtimes, and verification platforms are intentionally omitted from this specification; they are governed by the project constitution and will be detailed in `/speckit-plan`.

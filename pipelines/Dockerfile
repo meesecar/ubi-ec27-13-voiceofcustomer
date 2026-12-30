@@ -1,6 +1,17 @@
 FROM python:3.12-slim
 
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
 WORKDIR /app
 
-# Placeholder image for the on-demand Compose pipeline profile (implemented in 003-pipeline).
-CMD ["python", "-c", "print('Pipeline placeholder — implemented in feature 003-pipeline.')"]
+# Copy lockfiles first so Docker caches installs across code-only edits.
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project
+
+COPY storage.py fetch_cfpb.py bronze_to_silver.py silver_to_gold.py quality.py load_postgres.py run.py ./
+COPY data/sample ./data/sample
+
+ENV PATH="/app/.venv/bin:$PATH"
+ENV PYTHONUNBUFFERED=1
+
+CMD ["python", "run.py", "--source", "sample"]

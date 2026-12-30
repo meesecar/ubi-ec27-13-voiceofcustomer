@@ -31,6 +31,11 @@ class EnvironmentSettings(BaseSettings):
     VITE_API_BASE_URL: str = "http://localhost:8000"
     CFPB_PRODUCTS: str = "Credit card,Mortgage,Checking or savings account"
 
+    SEED_HANDLER_EMAIL: str = "handler@example.local"
+    SEED_HANDLER_PASSWORD: SecretStr = SecretStr("change_me_handler")
+    SEED_APPROVER_EMAIL: str = "approver@example.local"
+    SEED_APPROVER_PASSWORD: SecretStr = SecretStr("change_me_approver")
+
 
 @lru_cache
 def get_settings() -> EnvironmentSettings:

@@ -103,3 +103,30 @@ def test_check_db_returns_false_on_connection_error() -> None:
 
     with patch("app.db.get_engine", return_value=mock_engine):
         assert check_db() is False
+
+
+def test_settings_seed_defaults_and_secret_masking(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Seed settings use safe local placeholders and never leak passwords in repr/str."""
+    for key, value in VALID_ENV.items():
+        monkeypatch.setenv(key, value)
+    for key in (
+        "SEED_HANDLER_EMAIL",
+        "SEED_HANDLER_PASSWORD",
+        "SEED_APPROVER_EMAIL",
+        "SEED_APPROVER_PASSWORD",
+    ):
+        monkeypatch.delenv(key, raising=False)
+
+    defaults = EnvironmentSettings(_env_file=None)
+    assert defaults.SEED_HANDLER_EMAIL == "handler@example.local"
+    assert defaults.SEED_APPROVER_EMAIL == "approver@example.local"
+    assert defaults.SEED_HANDLER_PASSWORD.get_secret_value() == "change_me_handler"
+    assert defaults.SEED_APPROVER_PASSWORD.get_secret_value() == "change_me_approver"
+
+    monkeypatch.setenv("SEED_HANDLER_PASSWORD", "ultra-secret-handler-pw")
+    monkeypatch.setenv("SEED_APPROVER_PASSWORD", "ultra-secret-approver-pw")
+    custom = EnvironmentSettings(_env_file=None)
+    rendered = f"{custom!r} {custom!s}"
+    assert "ultra-secret-handler-pw" not in rendered
+    assert "ultra-secret-approver-pw" not in rendered
+

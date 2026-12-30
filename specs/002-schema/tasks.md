@@ -24,7 +24,7 @@ description: "TDD task list for 002-schema (16 focused tasks across 9 tables, mi
 **Purpose**: Install approved packages and add placeholder seed configuration.
 
 - [X] T001 Add approved dependencies `alembic`, `pgvector`, and `bcrypt` to `backend/pyproject.toml` and lock `backend/uv.lock` via `uv add` `[SCHM-01, SCHM-09, SCHM-11]`
-- [ ] T002 [P] Add placeholder settings `SEED_HANDLER_EMAIL`, `SEED_HANDLER_PASSWORD`, `SEED_APPROVER_EMAIL`, and `SEED_APPROVER_PASSWORD` (passwords as `SecretStr`) to `.env.example` and `EnvironmentSettings` in `backend/app/config.py` per [contracts/schema-and-seed.md](./contracts/schema-and-seed.md) §1 `[SCHM-11, AC-14]`
+- [X] T002 [P] Add placeholder settings `SEED_HANDLER_EMAIL`, `SEED_HANDLER_PASSWORD`, `SEED_APPROVER_EMAIL`, and `SEED_APPROVER_PASSWORD` (passwords as `SecretStr`) to `.env.example` and `EnvironmentSettings` in `backend/app/config.py` per [contracts/schema-and-seed.md](./contracts/schema-and-seed.md) §1 `[SCHM-11, AC-14]`
 
 ---
 

@@ -2,7 +2,7 @@
 
 VoiceOfCustomer analyzes public CFPB consumer complaints across three banking products to surface trends, tag root-cause themes, answer handler questions strictly from guideline documents (RAG), and draft response plans via an agent that require team-lead approval before being marked `ready_to_send`.
 
-> **Status**: Feature `001-skeleton` (foundation) is currently in planning/setup on branch `001-skeleton`. No application endpoints or UI screens are implemented yet.
+> **Status**: Feature `001-skeleton` (runnable foundation) is complete and merged to `main`. `GET /health`, Swagger UI (`/docs`), the baseline React shell, Docker Compose stack, smoke test, and GitHub Actions CI are live; schema, pipeline, auth, RAG, and agent features come next (`002-schema`–`012-docs`).
 
 ## Repository Layout
 
@@ -23,24 +23,60 @@ VoiceOfCustomer analyzes public CFPB consumer complaints across three banking pr
 - [AGENTS.md](./AGENTS.md) — fixed stack, Spec Kit workflow, TDD rules, and teaching mode
 - [.specify/memory/constitution.md](./.specify/memory/constitution.md) — binding project principles (v1.0.0)
 - [docs/adr/001-embedding-backend.md](./docs/adr/001-embedding-backend.md) — locked embedding choice (`nomic-embed-text` via Ollama)
-- [specs/001-skeleton/spec.md](./specs/001-skeleton/spec.md) — current feature specification
+- [specs/001-skeleton/spec.md](./specs/001-skeleton/spec.md) — completed `001-skeleton` specification
 
-## Prerequisites (for local development)
+## Prerequisites
 
-- `git` and `gh`
-- `uv` (Python 3.12 package manager)
-- `node` 22+ and `npm`
 - Docker Engine + Docker Compose plugin
+- `git` and `gh`
+- `uv` (Python 3.12 package manager) — for local backend tests/lint
+- `node` 22+ and `npm` — for local frontend dev/lint/build
 - Ollama (optional for `001-skeleton`; needed for `008-rag` / `009-agent` with `llama3.2:3b` and `nomic-embed-text`)
 
-## Configuration
+## Quick Start (`AC-07`)
 
-Copy placeholder templates before running the stack once `001-skeleton` is implemented:
+1. Copy the placeholder environment files (no real credentials or paid keys needed):
+
+   ```bash
+   cp .env.example .env
+   cp frontend/.env.example frontend/.env
+   ```
+
+2. Build and start the default stack (`postgres`, `backend`, `frontend`):
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+   *(Optional profiles: add `--profile llm` to start Ollama, or run `docker compose --profile pipeline run --rm pipeline` for the one-shot pipeline container. Postgres stays internal on port `5432` by default so it never clashes with a local database.)*
+
+3. Verify the running services:
+   - Backend health check: `http://localhost:8000/health` (`200 {"status":"ok","database":"ok",...}` with `X-Request-ID`)
+   - Interactive API docs: `http://localhost:8000/docs`
+   - Frontend shell: `http://localhost:5173`
+
+4. Stop the stack while preserving the `pgdata` volume:
+
+   ```bash
+   docker compose down
+   ```
+
+   *(Avoid `docker compose down -v` unless you intend to delete the database volume.)*
+
+## Tests, Linting & Smoke Check
 
 ```bash
-cp .env.example .env
-cp frontend/.env.example frontend/.env
+# Backend offline tests (>= 60% coverage gate) and lint
+cd backend && uv run ruff check . && uv run pytest --cov
+
+# Frontend lint and production build
+cd frontend && npm ci && npm run lint && npm run build
+
+# End-to-end Docker Compose smoke test (requires .env and running stack)
+bash tests/e2e/test_smoke.sh
 ```
+
+`Makefile` shortcuts are also available (`make up`, `make down`, `make test`, `make lint`, `make pipeline`, `make seed`).
 
 Never commit `.env`, real credentials, raw CFPB datasets, or confidential brief PDFs.
 

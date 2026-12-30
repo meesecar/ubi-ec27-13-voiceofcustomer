@@ -44,8 +44,8 @@ description: "Simple, test-first task list for 003-pipeline (10 small steps)"
 
 ## Phase 5: Safe Database Load & Single Command (`run.py`)
 
-- [ ] T008 [US1, US2] Write failing `_test` PostgreSQL tests in `pipelines/tests/test_idempotent.py` (requires explicit `TEST_DATABASE_URL` ending in `_test`, zero fallback to `DATABASE_URL`) checking: 2 runs add **0 duplicates**, existing `complaints.embedding` and `ingested_at` survive re-run, 5 rows written to `quality_checks`, **strict gate** skips loading `complaints` and exits non-zero when a check fails, and clear error on unmigrated DB `[PIPE-01, PIPE-05, PIPE-06, PIPE-09, PIPE-10, AC-01]`
-- [ ] T009 [US1, US2] Implement `pipelines/load_postgres.py` (schema check, save `quality_checks`, strict gate, batched `ON CONFLICT (complaint_id) DO UPDATE` excluding `embedding` & `ingested_at`) and `pipelines/run.py` (Typer CLI) until `T008` passes `[PIPE-01, PIPE-05, PIPE-06, PIPE-09, AC-01]`
+- [X] T008 [US1, US2] Write failing `_test` PostgreSQL tests in `pipelines/tests/test_idempotent.py` (requires explicit `TEST_DATABASE_URL` ending in `_test`, zero fallback to `DATABASE_URL`) checking: 2 runs add **0 duplicates**, existing `complaints.embedding` and `ingested_at` survive re-run, 5 rows written to `quality_checks`, **strict gate** skips loading `complaints` and exits non-zero when a check fails, and clear error on unmigrated DB `[PIPE-01, PIPE-05, PIPE-06, PIPE-09, PIPE-10, AC-01]`
+- [X] T009 [US1, US2] Implement `pipelines/load_postgres.py` (schema check, save `quality_checks`, strict gate, batched `ON CONFLICT (complaint_id) DO UPDATE` excluding `embedding` & `ingested_at`) and `pipelines/run.py` (Typer CLI) until `T008` passes `[PIPE-01, PIPE-05, PIPE-06, PIPE-09, AC-01]`
 
 ---
 

@@ -37,8 +37,8 @@ description: "Simple, test-first task list for 003-pipeline (10 small steps)"
 
 ## Phase 4: Fetching Real Public CFPB Data (`Q1 → A`, `Q3 → A`)
 
-- [ ] T006 [US3] Write failing offline tests in `pipelines/tests/test_fetch.py` (fake HTTP response — zero internet needed) verifying default `from_date` (`2023-01-01`), product query params, and streaming to `bronze/` `[PIPE-02, PIPE-08, PIPE-10]`
-- [ ] T007 [US3] Implement `pipelines/fetch_cfpb.py` (CFPB Search API CSV downloader with retries and `--limit`), then pull 1,000 real public CFPB rows (~334 per product) into `pipelines/data/sample/complaints_1k.csv` (or pause and report if outbound access is blocked) `[PIPE-02, PIPE-07, PIPE-08, AC-14]`
+- [X] T006 [US3] Write failing offline tests in `pipelines/tests/test_fetch.py` (fake HTTP response — zero internet needed) verifying default `from_date` (`2023-01-01`), product query params, and streaming to `bronze/` `[PIPE-02, PIPE-08, PIPE-10]`
+- [X] T007 [US3] Implement `pipelines/fetch_cfpb.py` (official CFPB zip streaming downloader + `--zip-file`, retries, `--limit`), and pull 1,000 real public CFPB rows with narratives (`334`/`333`/`333`) from the official July 2026 FOIA archive into `pipelines/data/sample/complaints_1k.csv` `[PIPE-02, PIPE-07, PIPE-08, AC-14]`
 
 ---
 

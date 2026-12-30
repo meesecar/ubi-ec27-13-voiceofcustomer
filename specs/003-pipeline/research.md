@@ -6,13 +6,11 @@
 
 ## 1. Public CFPB Data Acquisition (`Q1 → A`, `Q3 → A`)
 
-- **Primary endpoint**: US CFPB Consumer Complaint Database Search API:
-  `https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/`
-  - Supports `format=csv`, `product=...` (repeatable), `date_received_min=YYYY-MM-DD` (default `2023-01-01`), `date_received_max=YYYY-MM-DD` (optional), `size=...`, and `has_narrative=true` (optional — do NOT force `has_narrative=true` on full loads so empty narratives stay represented!).
-  - Send an explicit `User-Agent` header and retry transient `429`/`5xx` responses with simple backoff.
-  - Stream response directly to disk (`pipelines/data/bronze/cfpb_complaints.csv`) via `requests.get(..., stream=True, timeout=60)` so memory stays tiny even for 100k+ rows.
-- **Note on bulk CSV zip**: For full multi-million-row snapshots, CFPB also offers `https://files.consumerfinance.gov/ccdb/complaints.csv.zip`, which can be read straight into `bronze` and filtered in chunks — `fetch_cfpb.py` uses the Search API with `format=csv` (plus optional `--limit` for pulling `complaints_1k.csv` cleanly across the 3 products).
-- **Offline fallback check for `complaints_1k.csv` (`Q1 → A`)**: During implementation, we will pull 1,000 real public CFPB rows (~334 per product) from the Search API into `pipelines/data/sample/complaints_1k.csv`. If the VM blocks outbound traffic to `consumerfinance.gov`, we will report that cleanly to the developer immediately rather than silently substituting synthetic data.
+- **Important Aug 2026 CFPB change**: On August 14, 2026, CFPB stopped publishing `Consumer complaint narrative` inside the live Search API (`search/api/v1/`) and the live bulk zip (`https://files.consumerfinance.gov/ccdb/complaints.csv.zip`).
+- **Official archive with narratives**: Previously published narratives (Dec 2011 – Aug 14, 2026) remain officially downloadable from CFPB's FOIA Electronic Reading Room:
+  `https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/`
+- **Sample dataset (`Q1 → A`)**: `pipelines/data/sample/complaints_1k.csv` contains **1,000 real public US CFPB rows** (`334 Credit card`, `333 Mortgage`, `333 Checking or savings account`) extracted from the official July 2026 FOIA archive (`CCDB_Export_20_July_2026.zip`), all with real redacted consumer narratives.
+- **Full 100k+ fetch (`Q3 → A`)**: `pipelines/fetch_cfpb.py` streams directly out of any CFPB zip (`complaints.csv.zip` or a FOIA archive zip via `--zip-file`) without unzipping multi-GB files to disk, filtering by the 3 products and `--from-date 2023-01-01`.
 
 ---
 

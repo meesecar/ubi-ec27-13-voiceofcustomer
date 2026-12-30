@@ -14,10 +14,11 @@ dependencies = [
     "alembic>=1.20.1",
     "pgvector>=0.5.1",
     "bcrypt>=5.1.0",
+    "python-jose[cryptography]>=3.5.0",
+    "python-multipart>=0.0.37",
 ]
 # Deferred locked packages from docs/context/voiceofcustomer-folders-and-deps.md §3
 # (add when their feature begins, with developer approval):
-#   005-auth:   python-jose[cryptography], python-multipart (password hashing uses direct bcrypt)
 #   008-rag / 009-agent: httpx, langchain, langchain-core, langchain-ollama, langgraph
 #   Embedding choice locked in docs/adr/001-embedding-backend.md (Ollama nomic-embed-text)
 

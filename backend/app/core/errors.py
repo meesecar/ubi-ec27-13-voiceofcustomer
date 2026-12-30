@@ -29,14 +29,17 @@ def _build_error_response(
     code: str,
     message: str,
     request_id: str,
+    extra_headers: dict[str, str] | None = None,
 ) -> JSONResponse:
     payload = ErrorResponse(
         error=ErrorDetail(code=code, message=message, request_id=request_id)
     ).model_dump()
+    headers = dict(extra_headers) if extra_headers else {}
+    headers[REQUEST_ID_HEADER] = request_id
     return JSONResponse(
         status_code=status_code,
         content=payload,
-        headers={REQUEST_ID_HEADER: request_id},
+        headers=headers,
     )
 
 
@@ -54,6 +57,7 @@ def register_exception_handlers(app: FastAPI) -> None:
             code=f"HTTP_{exc.status_code}",
             message=str(exc.detail),
             request_id=request_id,
+            extra_headers=dict(exc.headers) if exc.headers else None,
         )
 
     @app.exception_handler(RequestValidationError)

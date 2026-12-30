@@ -30,8 +30,8 @@ description: "Simple, test-first task list for 003-pipeline (10 small steps)"
 
 ## Phase 3: Quality Checks & Strict Gate (The Bouncer)
 
-- [ ] T004 [US2] Write failing offline tests in `pipelines/tests/test_quality.py` checking all 5 rules pass on clean data and catch bad rows (missing required fields, duplicate ID, wrong product, invalid/out-of-range date, invalid `timely_response`) `[PIPE-05, PIPE-10]`
-- [ ] T005 [US2] Implement `pipelines/quality.py` returning the 5 check results under one `run_id` until `T004` passes `[PIPE-05]`
+- [X] T004 [US2] Write failing offline tests in `pipelines/tests/test_quality.py` checking all 5 rules pass on clean data and catch bad rows (missing required fields, duplicate ID, wrong product, invalid/out-of-range date, invalid `timely_response`) `[PIPE-05, PIPE-10]`
+- [X] T005 [US2] Implement `pipelines/quality.py` returning the 5 check results under one `run_id` until `T004` passes `[PIPE-05]`
 
 ---
 

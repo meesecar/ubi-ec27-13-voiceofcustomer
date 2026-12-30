@@ -41,12 +41,12 @@ description: "TDD-ordered task list for 002-schema (updated after design review)
 
 ## Phase 4: US3 — Idempotent Demo User Seeding (P2)
 
-- [ ] T007 [US3] Write failing tests for bcrypt hashing helper, initial seeding (`handler` + `approver` only, `themes` count `0`), idempotent re-run (0 duplicates, password preserved), secret-free log output, and unmigrated DB failure message in `backend/tests/test_seed.py` (requiring `TEST_DATABASE_URL` ending in `_test`) `[SCHM-11, SCHM-12, AC-11, AC-14]`
-- [ ] T008 [US3] Implement `backend/scripts/__init__.py` and `backend/scripts/seed.py` per [contracts/schema-and-seed.md](./contracts/schema-and-seed.md) §3 (`bcrypt`, lowercase email, skips existing, logs `email`/`role`/`action` only) (depends on T002, T004, T006, T007) `[SCHM-11, AC-11, AC-14]`
+- [X] T007 [US3] Write failing tests for bcrypt hashing helper, initial seeding (`handler` + `approver` only, `themes` count `0`), idempotent re-run (0 duplicates, password preserved), secret-free log output, and unmigrated DB failure message in `backend/tests/test_seed.py` (requiring `TEST_DATABASE_URL` ending in `_test`) `[SCHM-11, SCHM-12, AC-11, AC-14]`
+- [X] T008 [US3] Implement `backend/scripts/__init__.py` and `backend/scripts/seed.py` per [contracts/schema-and-seed.md](./contracts/schema-and-seed.md) §3 (`bcrypt`, lowercase email, skips existing, logs `email`/`role`/`action` only) (depends on T002, T004, T006, T007) `[SCHM-11, AC-11, AC-14]`
 
 ---
 
 ## Phase 5: Packaging, CI & Final Verification
 
-- [ ] T009 Update `backend/Dockerfile` (`COPY alembic.ini`, `alembic/`, `scripts/`), `Makefile` (`migrate` + real `seed`), and `.github/workflows/ci.yml` (create `voc_test` database and pass `TEST_DATABASE_URL` to pytest) `[SCHM-01, SCHM-11, SCHM-12]`
-- [ ] T010 Run [quickstart.md](./quickstart.md) verification (`ruff check .`, `pytest --cov` ≥ 60% against `voc_test` Postgres, `alembic check`, secret scan), update `docs/learning-log.md` (`ORM`, `migration`, `bcrypt`, `append-only trigger`), and prepare PR `[SCHM-01..12, AC-14]`
+- [X] T009 Update `backend/Dockerfile` (`COPY alembic.ini`, `alembic/`, `scripts/`), `Makefile` (`migrate` + real `seed`), and `.github/workflows/ci.yml` (create `voc_test` database and pass `TEST_DATABASE_URL` to pytest) `[SCHM-01, SCHM-11, SCHM-12]`
+- [X] T010 Run [quickstart.md](./quickstart.md) verification (`ruff check .`, `pytest --cov` ≥ 60% against `voc_test` Postgres, `alembic check`, secret scan), update `docs/learning-log.md` (`ORM`, `migration`, `bcrypt`, `append-only trigger`), and prepare PR `[SCHM-01..12, AC-14]`

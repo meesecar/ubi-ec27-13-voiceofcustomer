@@ -1,4 +1,4 @@
-.PHONY: up down test lint pipeline seed
+.PHONY: up down test lint pipeline migrate seed
 
 up:
 	docker compose up --build -d
@@ -16,5 +16,8 @@ lint:
 pipeline:
 	docker compose --profile pipeline run --rm pipeline
 
+migrate:
+	docker compose exec backend alembic upgrade head
+
 seed:
-	@echo "Seed script reserved for feature 002-schema."
+	docker compose exec backend python -m scripts.seed

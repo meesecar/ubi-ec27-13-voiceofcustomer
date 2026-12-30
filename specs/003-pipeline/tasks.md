@@ -23,8 +23,8 @@ description: "Simple, test-first task list for 003-pipeline (10 small steps)"
 
 ## Phase 2: Cleaning & Summary Layers (Bronze → Silver → Gold)
 
-- [ ] T002 Write failing offline tests in `pipelines/tests/test_cleaning.py` checking: column rename, 3-product filter, trimming spaces, blank optional fields → `None`, full territory `state` preserved (`UNITED STATES MINOR OUTLYING ISLANDS`), dropping missing required fields/bad dates, duplicate `complaint_id` removal (keep last), and gold totals matching silver row count `[PIPE-03, PIPE-04, PIPE-10, AC-03]`
-- [ ] T003 [US1] Implement `pipelines/storage.py` (data folder paths), `pipelines/bronze_to_silver.py` (clean CSV → `silver/complaints.parquet`), and `pipelines/silver_to_gold.py` (`gold/monthly_issue_trends.parquet` and `gold/theme_summary.parquet`) until `T002` passes `[PIPE-03, PIPE-04]`
+- [X] T002 Write failing offline tests in `pipelines/tests/test_cleaning.py` checking: column rename, 3-product filter, trimming spaces, blank optional fields → `None`, full territory `state` preserved (`UNITED STATES MINOR OUTLYING ISLANDS`), dropping missing required fields/bad dates, duplicate `complaint_id` removal (keep last), and gold totals matching silver row count `[PIPE-03, PIPE-04, PIPE-10, AC-03]`
+- [X] T003 [US1] Implement `pipelines/storage.py` (data folder paths), `pipelines/bronze_to_silver.py` (clean CSV → `silver/complaints.parquet`), and `pipelines/silver_to_gold.py` (`gold/monthly_issue_trends.parquet` and `gold/theme_summary.parquet`) until `T002` passes `[PIPE-03, PIPE-04]`
 
 ---
 

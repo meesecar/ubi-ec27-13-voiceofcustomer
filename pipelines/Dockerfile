@@ -8,7 +8,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 
-COPY storage.py fetch_cfpb.py bronze_to_silver.py silver_to_gold.py quality.py load_postgres.py run.py ./
+COPY storage.py fetch_cfpb.py bronze_to_silver.py silver_to_gold.py quality.py load_postgres.py theme_tagger.py eval_themes.py run.py ./
 COPY data/sample ./data/sample
 
 ENV PATH="/app/.venv/bin:$PATH"

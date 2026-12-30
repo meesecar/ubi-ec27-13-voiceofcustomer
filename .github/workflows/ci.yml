@@ -167,3 +167,7 @@ jobs:
       - name: Run pipeline pytest suite (including voc_test idempotency)
         working-directory: pipelines
         run: uv run pytest
+
+      - name: Verify AC-02 theme agreement (>= 75% on 50 labeled rows)
+        working-directory: pipelines
+        run: uv run python eval_themes.py

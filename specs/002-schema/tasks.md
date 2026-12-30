@@ -24,8 +24,8 @@ description: "TDD-ordered task list for 002-schema (updated after design review)
 
 ## Phase 2: Foundational — ORM Base & 9 Models (TDD per cohesive slice)
 
-- [ ] T003 Write failing offline metadata unit tests for `Base` naming conventions and all 9 models' table names, short constraint names (no doubled `ck_` prefix), `complaints.state` (`VARCHAR(64)`), `ON DELETE RESTRICT` FKs, and `VECTOR(768)` nullability in `backend/tests/test_models_metadata.py` `[SCHM-01..10, SCHM-12]`
-- [ ] T004 Implement `Base(DeclarativeBase)` with deterministic `MetaData(naming_convention=...)` in `backend/app/models/base.py` and all 9 ORM models (`backend/app/models/complaint.py`, `theme.py`, `user.py`, `agent_run.py`, `response_plan.py`, `audit_log.py`, `quality_check.py`, `doc_chunk.py`, `__init__.py`) citing [data-model.md](./data-model.md) (depends on T003) `[SCHM-01..10, AC-01, AC-04, AC-05, AC-06, AC-11, AC-13]`
+- [X] T003 Write failing offline metadata unit tests for `Base` naming conventions and all 9 models' table names, short constraint names (no doubled `ck_` prefix), `complaints.state` (`VARCHAR(64)`), `ON DELETE RESTRICT` FKs, and `VECTOR(768)` nullability in `backend/tests/test_models_metadata.py` `[SCHM-01..10, SCHM-12]`
+- [X] T004 Implement `Base(DeclarativeBase)` with deterministic `MetaData(naming_convention=...)` in `backend/app/models/base.py` and all 9 ORM models (`backend/app/models/complaint.py`, `theme.py`, `user.py`, `agent_run.py`, `response_plan.py`, `audit_log.py`, `quality_check.py`, `doc_chunk.py`, `__init__.py`) citing [data-model.md](./data-model.md) (depends on T003) `[SCHM-01..10, AC-01, AC-04, AC-05, AC-06, AC-11, AC-13]`
 
 ---
 

@@ -8,12 +8,18 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import get_settings
 
+DB_CONNECT_TIMEOUT_SECONDS = 2
+
 
 @lru_cache
 def get_engine() -> Engine:
     """Create and cache the SQLAlchemy engine lazily from EnvironmentSettings."""
     database_url = get_settings().DATABASE_URL.get_secret_value()
-    return create_engine(database_url, pool_pre_ping=True)
+    return create_engine(
+        database_url,
+        pool_pre_ping=True,
+        connect_args={"connect_timeout": DB_CONNECT_TIMEOUT_SECONDS},
+    )
 
 
 def get_session_factory() -> sessionmaker[Session]:

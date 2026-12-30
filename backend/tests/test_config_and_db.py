@@ -1,13 +1,16 @@
 """Offline unit tests for EnvironmentSettings and check_db() (T003)."""
 
+import socket
+import threading
+import time
 from unittest.mock import MagicMock, patch
 
 import pytest
 from pydantic import ValidationError
 from sqlalchemy.exc import OperationalError
 
-from app.config import EnvironmentSettings
-from app.db import check_db
+from app.config import EnvironmentSettings, get_settings
+from app.db import check_db, get_engine
 
 VALID_ENV = {
     "POSTGRES_USER": "voc",
@@ -103,3 +106,66 @@ def test_check_db_returns_false_on_connection_error() -> None:
 
     with patch("app.db.get_engine", return_value=mock_engine):
         assert check_db() is False
+
+
+def test_get_engine_sets_connect_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
+    """SQLAlchemy engine uses a 2-second connect_timeout so /health cannot hang."""
+    for key, value in VALID_ENV.items():
+        monkeypatch.setenv(key, value)
+    get_settings.cache_clear()
+    get_engine.cache_clear()
+    try:
+        with patch("app.db.create_engine") as mock_create_engine:
+            get_engine()
+        mock_create_engine.assert_called_once_with(
+            VALID_ENV["DATABASE_URL"],
+            pool_pre_ping=True,
+            connect_args={"connect_timeout": 2},
+        )
+    finally:
+        get_engine.cache_clear()
+        get_settings.cache_clear()
+
+
+def test_check_db_times_out_on_hanging_tcp_server(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A server that accepts TCP connections and never replies fails within ~2 seconds."""
+    stop_event = threading.Event()
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.bind(("127.0.0.1", 0))
+    port = server.getsockname()[1]
+    server.listen(1)
+    server.settimeout(0.2)
+
+    accepted: list[socket.socket] = []
+
+    def accept_and_stall() -> None:
+        while not stop_event.is_set():
+            try:
+                conn, _ = server.accept()
+                accepted.append(conn)
+            except TimeoutError:
+                continue
+
+    thread = threading.Thread(target=accept_and_stall, daemon=True)
+    thread.start()
+
+    for key, value in VALID_ENV.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.setenv("DATABASE_URL", f"postgresql+psycopg://voc:pw@127.0.0.1:{port}/voc")
+    get_settings.cache_clear()
+    get_engine.cache_clear()
+
+    try:
+        started = time.monotonic()
+        result = check_db()
+        elapsed = time.monotonic() - started
+        assert result is False
+        assert elapsed < 4.0, f"check_db() took {elapsed:.2f}s instead of timing out near 2s"
+    finally:
+        stop_event.set()
+        thread.join(timeout=1.0)
+        for conn in accepted:
+            conn.close()
+        server.close()
+        get_engine.cache_clear()
+        get_settings.cache_clear()

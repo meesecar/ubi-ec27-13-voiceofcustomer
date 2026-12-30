@@ -51,7 +51,14 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
         started = time.perf_counter()
 
         try:
-            response = await call_next(request)
+            try:
+                response = await call_next(request)
+            except Exception as exc:
+                # Handle here so exceptions never escape to ServerErrorMiddleware/Uvicorn
+                # (which would print the raw traceback and any secrets in str(exc)).
+                from app.core.errors import handle_unhandled_exception
+
+                response = handle_unhandled_exception(request, exc, request_id)
             response.headers[REQUEST_ID_HEADER] = request_id
             duration_ms = round((time.perf_counter() - started) * 1000, 2)
             # Log path only (no headers or query params) so secrets never reach stdout.

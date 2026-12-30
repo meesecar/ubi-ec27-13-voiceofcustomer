@@ -40,6 +40,27 @@ def _build_error_response(
     )
 
 
+def handle_unhandled_exception(
+    request: Request,
+    exc: Exception,
+    request_id: str,
+) -> JSONResponse:
+    """Log exception type only and return a safe 500 ErrorResponse without secrets."""
+    structlog.get_logger().error(
+        "unhandled_exception",
+        request_id=request_id,
+        method=request.method,
+        path=request.url.path,
+        error_type=type(exc).__name__,
+    )
+    return _build_error_response(
+        status_code=500,
+        code="INTERNAL_ERROR",
+        message="An unexpected error occurred.",
+        request_id=request_id,
+    )
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     """Register global handlers so all errors share the safe ErrorResponse shape."""
 
@@ -74,18 +95,4 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request,
         exc: Exception,
     ) -> JSONResponse:
-        request_id = get_request_id(request)
-        # Log the exception type only so messages containing passwords or DSNs never leak.
-        structlog.get_logger().error(
-            "unhandled_exception",
-            request_id=request_id,
-            method=request.method,
-            path=request.url.path,
-            error_type=type(exc).__name__,
-        )
-        return _build_error_response(
-            status_code=500,
-            code="INTERNAL_ERROR",
-            message="An unexpected error occurred.",
-            request_id=request_id,
-        )
+        return handle_unhandled_exception(request, exc, get_request_id(request))

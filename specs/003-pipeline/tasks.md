@@ -51,7 +51,7 @@ description: "Simple, test-first task list for 003-pipeline (10 small steps)"
 
 ## Phase 6: Docker, CI & Learning Log
 
-- [ ] T010 Update `pipelines/Dockerfile`, `.github/workflows/ci.yml` (add `pipeline` lint + pytest + `voc_test` idempotency job), run [quickstart.md](./quickstart.md) verification and `git ls-files pipelines/data/` hygiene check (`AC-14`), and append `medallion architecture` and `upsert` to `docs/learning-log.md` `[PIPE-01, PIPE-07, PIPE-10, AC-01, AC-14]`
+- [X] T010 Update `pipelines/Dockerfile`, `.github/workflows/ci.yml` (add `pipeline` lint + pytest + `voc_test` idempotency job), run [quickstart.md](./quickstart.md) verification and `git ls-files pipelines/data/` hygiene check (`AC-14`), and append `medallion architecture` and `upsert` to `docs/learning-log.md` `[PIPE-01, PIPE-07, PIPE-10, AC-01, AC-14]`
 
 ---
 

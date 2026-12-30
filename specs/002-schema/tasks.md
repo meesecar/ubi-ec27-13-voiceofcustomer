@@ -31,11 +31,11 @@ description: "TDD-ordered task list for 002-schema (updated after design review)
 
 ## Phase 3: US1/US2/US4 — Safe `_test` DB Integration Tests FIRST, then Migration (P1) 🎯 MVP
 
-- [ ] T005 [US1, US2, US4] Write failing isolated `_test` PostgreSQL integration tests in `backend/tests/test_schema.py` (enforcing explicit `TEST_DATABASE_URL` ending in `_test`, zero fallback to `DATABASE_URL`) covering:
+- [X] T005 [US1, US2, US4] Write failing isolated `_test` PostgreSQL integration tests in `backend/tests/test_schema.py` (enforcing explicit `TEST_DATABASE_URL` ending in `_test`, zero fallback to `DATABASE_URL`) covering:
   - `upgrade head` from empty DB, idempotent re-run, 9 tables, `downgrade base`, clean re-upgrade, and `alembic check`
   - Every integrity rule in [contracts/schema-and-seed.md](./contracts/schema-and-seed.md) §4 (including `complaints.state = 'UNITED STATES MINOR OUTLYING ISLANDS'`, `reviewed_by` + `decided_at` check, frozen decided `response_plans` trigger, `ON DELETE RESTRICT` on `complaints`/`users`, `audit_log` blocking `UPDATE`/`DELETE`/`TRUNCATE`)
   - Index introspection (B-tree/composite/`uq_users_email_lower`/plain HNSW on `doc_chunks` and `complaints`) + cosine-distance query `[SCHM-01..10, SCHM-12, AC-01, AC-05]`
-- [ ] T006 [US1, US2, US4] Configure credential-free `backend/alembic.ini`, `backend/alembic/script.py.mako`, `backend/alembic/env.py` (honoring programmatic `sqlalchemy.url`, else `EnvironmentSettings.DATABASE_URL`), and `backend/alembic/versions/0001_initial.py` (`CREATE EXTENSION IF NOT EXISTS vector`, 9 tables, short-named constraints, `uq_users_email_lower`, plain HNSW indexes, `trg_audit_log_append_only`, `trg_audit_log_no_truncate`, `trg_response_plans_freeze_decided`, clean `downgrade()`) (depends on T004, T005) `[SCHM-01..10, AC-01, AC-05]`
+- [X] T006 [US1, US2, US4] Configure credential-free `backend/alembic.ini`, `backend/alembic/script.py.mako`, `backend/alembic/env.py` (honoring programmatic `sqlalchemy.url`, else `EnvironmentSettings.DATABASE_URL`), and `backend/alembic/versions/0001_initial.py` (`CREATE EXTENSION IF NOT EXISTS vector`, 9 tables, short-named constraints, `uq_users_email_lower`, plain HNSW indexes, `trg_audit_log_append_only`, `trg_audit_log_no_truncate`, `trg_response_plans_freeze_decided`, clean `downgrade()`) (depends on T004, T005) `[SCHM-01..10, AC-01, AC-05]`
 
 ---
 

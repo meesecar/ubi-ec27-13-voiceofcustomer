@@ -36,6 +36,7 @@ jobs:
       POSTGRES_PASSWORD: ci_dummy_password
       POSTGRES_DB: voc
       DATABASE_URL: postgresql+psycopg://voc:ci_dummy_password@127.0.0.1:5432/voc
+      TEST_DATABASE_URL: postgresql+psycopg://voc:ci_dummy_password@127.0.0.1:5432/voc_test
 
     steps:
       - name: Check out repository
@@ -52,6 +53,15 @@ jobs:
 
       - name: Run ruff lint
         run: uv run ruff check .
+
+      - name: Create isolated voc_test database
+        run: >-
+          uv run python -c
+          "import psycopg;
+          c = psycopg.connect('postgresql://voc:ci_dummy_password@127.0.0.1:5432/voc', autocommit=True);
+          c.execute('DROP DATABASE IF EXISTS voc_test');
+          c.execute('CREATE DATABASE voc_test');
+          c.close()"
 
       - name: Run pytest with coverage gate (>= 60%)
         run: uv run pytest --cov
